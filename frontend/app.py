@@ -33,6 +33,8 @@ async def update_timer():
     return f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} bla"
 
 BACKEND_URL = f'http://container_backend:{os.getenv("BACKEND_PORT")}/docker'
+IMAGE_URL = f'http://container_image:{os.getenv("IMAGE_PORT")}/generate'
+
 IMAGE_DEFAULT = f'/usr/src/app/image/dragon.png'
 VIDEO_DEFAULT = f'/usr/src/app/video/napoli.mp4'
 REQUEST_TIMEOUT = 300
@@ -1000,9 +1002,6 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
         print(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
         logging.info(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
 
-
-      
-        IMAGE_URL = f'http://container_image:{os.getenv("IMAGE_PORT")}/generate'
 
         print(f'[image_generate] IMAGE_URL ... {IMAGE_URL}')
         logging.info(f'[image_generate] IMAGE_URL ... {IMAGE_URL}')
