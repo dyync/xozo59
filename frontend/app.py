@@ -2342,7 +2342,7 @@ def create_app():
 
 
 
-                with gr.Row(visible=False) as row_video_out:
+                with gr.Row(visible=True) as row_video_out:
                     video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False)
                     video_path = gr.Textbox()
                 with gr.Row(visible=True) as row_video_prompt:
@@ -2358,7 +2358,7 @@ def create_app():
                     video_input_path = gr.Textbox(visible=True)
 
                 with gr.Row() as row_video_generate:
-                    video_generate_btn = gr.Button("Video generate")
+                    btn_video_generate = gr.Button("Video generate")
                 
                 with gr.Row(visible=True) as row_video:
                     with gr.Accordion(("Settings"), open=False, visible=True) as acc_video:
@@ -2447,10 +2447,10 @@ def create_app():
             image_output
         )
        
-        video_generate_btn.click(
+        btn_video_generate.click(
             video_input_generate,
             [video_input_toggle,video_input_prompt,video_input_upload],
-            [video_image,video_output]
+            [video_image,video_path]
         ).then(
             video_generate,
             [video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
