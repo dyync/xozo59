@@ -2344,7 +2344,11 @@ def create_app():
 
                 with gr.Row(visible=True) as row_video_out:
                     video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False)
-                    video_path = gr.Textbox()
+                    video_output_path = gr.Textbox()
+
+                with gr.Row(visible=True) as row_video_image_out:
+                    video_image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False)
+                    video_image_output_path = gr.Textbox()
                 with gr.Row(visible=True) as row_video_prompt:
                     video_input_toggle=gr.Radio(["prompt", "upload"], value="prompt", label="Select input", info="Generate a new image from a prompt or upload an existing one")
                 
@@ -2450,11 +2454,11 @@ def create_app():
         btn_video_generate.click(
             video_input_generate,
             [video_input_toggle,video_input_prompt,video_input_upload],
-            [video_image,video_path]
+            [video_image_output,video_image_output_path]
         ).then(
             video_generate,
             [video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
-            [video_path,video_output]
+            [video_output,video_output_path]
         ).then(
             lambda: gr.update(visible=True), 
             None, 
